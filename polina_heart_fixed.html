@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050003">
+<title>Для Полины</title>
+<style>
+:root{--pink:#ff557d;--glow:#ff174f;--bg:#050003}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;min-height:100%;background:var(--bg);color:#ffd0dc;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+body{min-height:100svh;display:grid;place-items:center;overflow:hidden}
+.screen{width:100%;min-height:100svh;padding:24px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.hidden{display:none!important}
+.terminal{color:#d34c73;font-size:clamp(13px,3.3vw,16px);margin-bottom:16px;letter-spacing:.03em}
+.status{color:#ddd;font-size:13px;margin-bottom:32px}
+h1{font-size:clamp(22px,6vw,32px);letter-spacing:.18em;color:#ff7897;text-shadow:0 0 16px #ff174f;margin:0 0 34px}
+.start-btn,.back{font:700 14px ui-monospace,monospace;color:#ff7897;background:transparent;border:1px solid #a92c50;border-radius:4px;padding:16px 18px;letter-spacing:.08em;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.hint{font-size:11px;color:#8f4059;margin-top:16px;letter-spacing:.1em}
+#heartScreen{gap:20px}
+#heartScreen h1{margin:0;font-size:clamp(21px,5.8vw,30px)}
+.heart-wrap{width:min(94vw,520px);height:min(105vw,500px);max-height:52svh;display:grid;place-items:center;filter:drop-shadow(0 0 13px #ff174f55)}
+svg{width:100%;height:100%;overflow:visible}
+.heart-shape{fill:#210510;stroke:#e53e68;stroke-width:2.2}
+.heart-text{font:700 13px ui-monospace,monospace;fill:#ff6b8d;letter-spacing:.15px}
+.row{animation:drift 13s linear infinite}
+.row:nth-of-type(even){animation-direction:reverse;animation-duration:16s}
+@keyframes drift{from{transform:translateX(-150px)}to{transform:translateX(150px)}}
+.footer{font-size:11px;letter-spacing:.16em;color:#87334f;margin:4px 0}
+.back{padding:9px 14px;border:0;text-decoration:underline}
+@media(prefers-reduced-motion:reduce){.row{animation:none}}
+</style>
+</head>
+<body>
+<main id="intro" class="screen">
+  <div class="terminal">[system] Initializing heart.PROTOCOL_v2.</div>
+  <div class="status">[status] connection established</div>
+  <h1>♡ ДЛЯ ПОЛИНЫ ♡</h1>
+  <button id="openHeart" class="start-btn" type="button">СЕКРЕТНОЕ СООБЩЕНИЕ</button>
+  <div class="hint">PRESS TO DECRYPT THE MESSAGE</div>
+</main>
+<main id="heartScreen" class="screen hidden">
+  <div class="terminal">[system] message decrypted ✓</div>
+  <h1>♡ ДЛЯ ПОЛИНЫ ♡</h1>
+  <div class="heart-wrap">
+    <svg viewBox="0 0 440 410" role="img" aria-label="Сердце из движущихся признаний на разных языках">
+      <defs>
+        <path id="heartShape" d="M220 382 C190 354 24 226 24 126 C24 61 71 24 126 24 C169 24 201 49 220 78 C239 49 271 24 314 24 C369 24 416 61 416 126 C416 226 250 354 220 382 Z"/>
+        <clipPath id="heartClip"><use href="#heartShape"/></clipPath>
+        <linearGradient id="heartFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#300817"/><stop offset="1" stop-color="#10030a"/></linearGradient>
+      </defs>
+      <use href="#heartShape" fill="url(#heartFill)" stroke="#e53e68" stroke-width="2.2"/>
+      <g clip-path="url(#heartClip)">
+        <g class="row"><text class="heart-text" y="78">Я тебя люблю · Je t’aime · 사랑해 · Ti amo · Ich liebe dich · Seni seviyorum · 愛してる · I love you ·</text></g>
+        <g class="row"><text class="heart-text" y="108">Te quiero · Я тебя люблю · Kocham cię · Eu te amo · 사랑해 · Je t’aime · I love you ·</text></g>
+        <g class="row"><text class="heart-text" y="138">Ich liebe dich · Seni seviyorum · Я тебя люблю · Ti amo · 愛してる ·</text></g>
+        <g class="row"><text class="heart-text" y="168">Я тебя люблю · Je t’aime · 사랑해 · Te quiero · I love you ·</text></g>
+        <g class="row"><text class="heart-text" y="198">Seni seviyorum · Ich liebe dich · Eu te amo · Я тебя люблю ·</text></g>
+        <g class="row"><text class="heart-text" y="228">Ti amo · 愛してる · Kocham cię · Je t’aime · I love you ·</text></g>
+        <g class="row"><text class="heart-text" y="258">Я тебя люблю · Te quiero · 사랑해 · Ich liebe dich ·</text></g>
+        <g class="row"><text class="heart-text" y="288">Eu te amo · Seni seviyorum · I love you · Я тебя люблю ·</text></g>
+        <g class="row"><text class="heart-text" y="318">Je t’aime · Ti amo · 愛してる · Kocham cię ·</text></g>
+        <g class="row"><text class="heart-text" y="348">Я тебя люблю · Ich liebe dich · 사랑해 ·</text></g>
+      </g>
+      <use href="#heartShape" fill="none" stroke="#e53e68" stroke-width="2.2"/>
+    </svg>
+  </div>
+  <div class="footer">ACCESS GRANTED · ONLY FOR POLINA</div>
+  <button id="back" class="back" type="button">← BACK</button>
+</main>
+<script>
+(function(){
+ const intro=document.getElementById('intro');
+ const heart=document.getElementById('heartScreen');
+ document.getElementById('openHeart').addEventListener('click',function(){
+   intro.classList.add('hidden');
+   heart.classList.remove('hidden');
+ });
+ document.getElementById('back').addEventListener('click',function(){
+   heart.classList.add('hidden');
+   intro.classList.remove('hidden');
+ });
+})();
+</script>
+</body>
+</html>
