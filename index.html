@@ -1,42 +1,65 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#000000"><title>Для Полины</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Для Полины</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#000;color:#d84a68;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}body{min-height:100svh;display:flex;align-items:center;justify-content:center;overflow-x:hidden}.wrap{width:min(100%,560px);padding:26px 12px 30px;text-align:center}.terminal{font-size:clamp(11px,3vw,14px);text-align:left;color:#c13a5b;margin:0 auto 8px;max-width:480px;letter-spacing:.02em}.status{font-size:12px;color:#ddd;text-align:left;max-width:480px;margin:0 auto 24px}.name{font-size:clamp(14px,4vw,19px);letter-spacing:.18em;color:#ff6b85;text-shadow:0 0 12px #9d173c;margin:0 0 14px;text-transform:uppercase}.heartbox{width:100%;display:flex;justify-content:center;align-items:center}canvas{display:block;width:min(96vw,500px);height:auto;max-height:68svh;filter:drop-shadow(0 0 10px rgba(160,20,55,.16))}.footer{color:#672337;font-size:10px;margin-top:12px;letter-spacing:.12em}.cursor{display:inline-block;width:7px;height:12px;background:#d84a68;vertical-align:-2px;animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:0}}
+:root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;width:100%;min-height:100%;background:#000;color:#e65b79;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}body{min-height:100svh;overflow:hidden}.screen{min-height:100svh;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 16px calc(28px + env(safe-area-inset-bottom));text-align:center}.terminal{width:min(100%,480px);text-align:left;color:#c83c60;font-size:clamp(12px,3.3vw,15px);margin-bottom:10px}.status{width:min(100%,480px);text-align:left;color:#ddd;font-size:clamp(11px,3vw,14px);margin-bottom:34px}.cursor{display:inline-block;width:7px;height:13px;background:#e45a79;vertical-align:-2px;animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:0}}.start-title{font-size:clamp(17px,5vw,24px);letter-spacing:.15em;color:#ff7893;text-shadow:0 0 12px #a91e43;margin:0 0 28px}.start-btn{position:relative;z-index:10;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:rgba(255,120,147,.25);appearance:none;border:1px solid #a92c4d;border-radius:3px;background:rgba(122,12,39,.16);color:#ff7893;padding:17px 20px;font:600 clamp(12px,3.5vw,15px) ui-monospace,monospace;letter-spacing:.09em;box-shadow:0 0 18px #681027,inset 0 0 14px #4c0a1c;cursor:pointer;animation:pulse 2s ease-in-out infinite}.start-btn:active{transform:scale(.98)}@keyframes pulse{50%{box-shadow:0 0 26px #a51d43,inset 0 0 18px #64102a}}.hint{color:#672337;font-size:10px;letter-spacing:.12em;margin-top:22px}.hidden{display:none!important}.heart-screen{justify-content:center;gap:12px}.name{font-size:clamp(17px,5vw,23px);letter-spacing:.18em;color:#ff718b;text-shadow:0 0 8px #b51d45,0 0 20px #80102e;margin:0}.heart-svg{display:block;width:min(94vw,520px);height:auto;max-height:70svh;overflow:visible;filter:drop-shadow(0 0 9px rgba(205,30,68,.4))}.heart-outline{fill:none;stroke:#d83d62;stroke-width:1.6;opacity:.65;filter:drop-shadow(0 0 7px #b21d43)}.moving-text{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;font-weight:600;letter-spacing:.1px;fill:#e85b79;opacity:.92}.row-a{animation:moveA 23s linear infinite}.row-b{animation:moveB 27s linear infinite}.row-c{animation:moveA 31s linear infinite}.row-d{animation:moveB 25s linear infinite}.row-e{animation:moveA 29s linear infinite}.row-f{animation:moveB 22s linear infinite}@keyframes moveA{from{transform:translateX(-430px)}to{transform:translateX(0)}}@keyframes moveB{from{transform:translateX(0)}to{transform:translateX(-430px)}}.footer{color:#672337;font-size:10px;letter-spacing:.12em;margin-top:0}.back{background:none;border:0;color:#7a3046;font:11px ui-monospace,monospace;text-decoration:underline;margin-top:8px;padding:8px}
 </style>
 </head>
-<body><main class="wrap">
-<div class="terminal">[system] Initializing heart.PROTOCOL_v2.</div>
-<div class="status" id="status">[status] <span class="cursor"></span></div>
-<div class="name">♡ для Полины ♡</div>
-<div class="heartbox"><canvas id="heart" width="900" height="900" aria-label="Сердце из признаний в любви"></canvas></div>
-<div class="footer">ACCESS GRANTED · ONLY FOR POLINA</div>
+<body>
+<main id="intro" class="screen">
+  <div class="terminal">[system] Initializing heart.PROTOCOL_v2.</div>
+  <div class="status">[status] connection established <span class="cursor"></span></div>
+  <h1 class="start-title">♡ ДЛЯ ПОЛИНЫ ♡</h1>
+  <button id="openHeart" class="start-btn" type="button" onclick="showHeart()">[ СЕКРЕТНОЕ СООБЩЕНИЕ ]</button>
+  <div class="hint">PRESS TO DECRYPT THE MESSAGE</div>
+</main>
+<main id="heartScreen" class="screen heart-screen hidden">
+  <div class="terminal">[system] message decrypted ✓</div>
+  <h1 class="name">♡ ДЛЯ ПОЛИНЫ ♡</h1>
+  <svg class="heart-svg" viewBox="0 0 500 440" role="img" aria-label="Анимированное сердце из признаний в любви">
+    <defs>
+      <path id="heartShape" d="M250 405 C220 377 35 250 35 137 C35 53 145 22 250 126 C355 22 465 53 465 137 C465 250 280 377 250 405 Z"/>
+      <clipPath id="heartClip"><use href="#heartShape"/></clipPath>
+      <linearGradient id="glow" x1="0" x2="1"><stop offset="0" stop-color="#a92348"/><stop offset=".5" stop-color="#ff7893"/><stop offset="1" stop-color="#a92348"/></linearGradient>
+    </defs>
+    <g clip-path="url(#heartClip)">
+      <rect x="20" y="20" width="460" height="390" fill="#16030a"/>
+      <g class="moving-text">
+        <text class="row-a" x="-430" y="112">Я тебя люблю · I love you · Te amo · 사랑해 · 愛してる · Je t’aime · Ti amo ·</text>
+        <text class="row-b" x="0" y="145">Ich liebe dich · Seni seviyorum · Я люблю тебя · Eu te amo · Te quiero ·</text>
+        <text class="row-c" x="-430" y="178">I love you · Я тебя люблю · Kocham cię · Anh yêu em · Aku cinta kamu ·</text>
+        <text class="row-d" x="0" y="211">Te amo · 사랑해 · 愛してる · Ik hou van jou · Я люблю тебя ·</text>
+        <text class="row-e" x="-430" y="244">Je t’aime · Ti amo · Ich liebe dich · I love you · Seni seviyorum ·</text>
+        <text class="row-f" x="0" y="277">Я тебя люблю · Te quiero · Eu te amo · 愛してる · Kocham cię ·</text>
+        <text class="row-a" x="-430" y="310">I love you · Я люблю тебя · Te amo · 사랑해 · Ich liebe dich ·</text>
+        <text class="row-c" x="-430" y="343">Ti amo · Je t’aime · Я тебя люблю · I love you ·</text>
+      </g>
+    </g>
+    <use href="#heartShape" class="heart-outline"/>
+  </svg>
+  <div class="footer">ACCESS GRANTED · ONLY FOR POLINA</div>
+  <button id="back" class="back" type="button" onclick="showIntro()">← BACK</button>
 </main>
 <script>
-const tg=window.Telegram?.WebApp; if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#000000');tg.setBackgroundColor('#000000')}catch(e){}}
-const status=document.getElementById('status');
-setTimeout(()=>{status.textContent='[status] connection established';},700);
-const canvas=document.getElementById('heart'),ctx=canvas.getContext('2d');
-const phrases=['I love you','Te amo','Ich liebe dich','Я тебя люблю','Je t’aime','사랑해','愛してる','Ti amo','Seni seviyorum','Kocham cię','Eu te amo','Я люблю тебя','Anh yêu em','愛してる','Aku cinta kamu','Я тебя люблю','Te quiero','Ik hou van jou','люблю тебя'];
-// Implicit heart equation: (x²+y²−1)³ − x²y³ <= 0
-function inside(x,y){return Math.pow(x*x+y*y-1,3)-x*x*y*y*y<=0;}
-function draw(){ctx.clearRect(0,0,900,900);ctx.textBaseline='middle';
- const top=125,bottom=800, rows=42;
- for(let r=0;r<rows;r++){
-  const py=top+(bottom-top)*r/(rows-1); const y=1.28-2.56*r/(rows-1);
-  let min=Infinity,max=-Infinity;
-  for(let i=0;i<=500;i++){const x=-1.28+2.56*i/500;if(inside(x,y)){min=Math.min(min,i);max=Math.max(max,i)}}
-  if(max<=min)continue;
-  const left=450-1.28*310+min/500*2.56*310;
-  const right=450-1.28*310+max/500*2.56*310;
-  const size= r<2||r>rows-3?15:16;
-  ctx.font=`${size}px ui-monospace, Menlo, Consolas, monospace`;
-  let x=left+2,idx=(r*3)%phrases.length;
-  while(x<right-35){const phrase=phrases[idx%phrases.length];const gap=ctx.measureText(phrase).width+11;if(x+gap>right+5)break;ctx.fillStyle=(idx%8===0)?'#f2a0ad':(idx%3===0?'#b93654':'#d65370');ctx.fillText(phrase,x,py);x+=gap;idx++;}
- }
+function showHeart(){
+  document.getElementById('intro').classList.add('hidden');
+  document.getElementById('heartScreen').classList.remove('hidden');
 }
-draw();window.addEventListener('resize',draw);
-</script></body></html>
+function showIntro(){
+  document.getElementById('heartScreen').classList.add('hidden');
+  document.getElementById('intro').classList.remove('hidden');
+}
+(function(){
+  var tg=window.Telegram && window.Telegram.WebApp;
+  if(tg){
+    try{tg.ready();tg.expand();tg.setHeaderColor('#000000');tg.setBackgroundColor('#000000');}catch(e){}
+  }
+})();
+</script>
+</body>
+</html>
