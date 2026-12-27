@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050207">
+<title>Для Полины ❤️</title>
+<style>
+:root{--pink:#ff668d;--soft:#ff9ab2;--bg:#050207}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:#ffe8ee;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+body{overflow-x:hidden}
+.screen{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 18px;position:relative;isolation:isolate}
+.screen:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 45%,#2b0717 0%,#10040c 35%,#050207 72%)}
+.screen:after{content:"";position:fixed;inset:0;z-index:-1;opacity:.24;background-image:radial-gradient(#ffc4d2 1px,transparent 1px);background-size:39px 39px;mask-image:linear-gradient(transparent,#000 20%,#000 85%,transparent)}
+.hidden{display:none!important}
+.terminal{align-self:flex-start;color:#b8aab0;font-size:clamp(12px,3vw,15px);line-height:1.9;margin:0 auto 34px;width:min(100%,520px)}
+.terminal .accent{color:#ff5e88}
+h1{font-size:clamp(27px,7vw,42px);letter-spacing:.18em;text-align:center;color:#ff7899;text-shadow:0 0 8px #ff4d7b,0 0 25px #ff1d62;margin:0 0 28px}
+.subtitle{color:#d9a0b0;text-align:center;line-height:1.8;font-size:13px;max-width:440px;margin:0 0 28px}
+button{font:inherit;cursor:pointer}
+.primary{border:1px solid #ff7195;color:#ffe8ee;background:linear-gradient(135deg,#9f234b,#4e102b);border-radius:999px;padding:15px 25px;letter-spacing:.08em;box-shadow:0 0 22px #ff386455,inset 0 0 15px #ff9ab222;transition:transform .2s,box-shadow .2s}
+.primary:active{transform:scale(.97)}
+.primary:hover{box-shadow:0 0 30px #ff386488}
+.hint{margin-top:16px;color:#98727e;font-size:11px;letter-spacing:.13em;text-align:center}
+.topline{color:#ff6b91;font-size:13px;letter-spacing:.1em;margin:0 auto 20px;width:min(100%,560px)}
+.heart-wrap{width:min(88vw,490px);margin:0 auto;filter:drop-shadow(0 0 12px #ff326c66) drop-shadow(0 0 30px #ff326c33);animation:heartFloat 4s ease-in-out infinite}
+.heart-svg{display:block;width:100%;height:auto;overflow:visible}
+.heart-fill{fill:#210512;stroke:#e94b76;stroke-width:2.2}
+.heart-outline{fill:none;stroke:#ff7898;stroke-width:1.5;stroke-dasharray:1100;stroke-dashoffset:1100;animation:draw 2s ease forwards}
+.heart-text{fill:#ff829f;font-size:13px;font-weight:700;letter-spacing:.2px}
+.textline{animation:drift 18s linear infinite}
+.textline:nth-child(even){animation-direction:reverse;animation-duration:22s}
+@keyframes drift{from{transform:translateX(-65px)}to{transform:translateX(65px)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes heartFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.footer{color:#8f4058;letter-spacing:.17em;font-size:11px;text-align:center;margin:26px 0}
+.actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.secondary{background:#160812;border:1px solid #743048;color:#ff9ab2;border-radius:999px;padding:11px 17px;font-size:12px}
+.confession{max-width:480px;text-align:center;line-height:1.9;color:#ffdce5;font-family:system-ui,sans-serif;font-size:clamp(17px,4vw,21px);margin:8px auto 22px;animation:fadeUp 1.2s ease both}
+.confession strong{color:#ff7899;text-shadow:0 0 15px #ff4b7a}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+#rain{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.fall{position:absolute;top:-35px;color:#ff6e96;text-shadow:0 0 10px #ff4d7b;animation:fall linear forwards;opacity:.85}
+@keyframes fall{to{transform:translate3d(var(--sway),110vh,0) rotate(420deg);opacity:0}}
+.music-control{position:fixed;right:14px;top:14px;z-index:10;background:#180914dd;border:1px solid #713149;color:#ff9ab2;border-radius:999px;padding:10px 13px;font-size:11px;backdrop-filter:blur(8px)}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="rain" aria-hidden="true"></div>
+<button class="music-control" id="musicToggle" type="button" aria-label="Включить музыку">♫ Музыка: выкл.</button>
+
+<main id="intro" class="screen">
+  <div class="terminal"><div class="accent">[system] Initializing heart.PROTOCOL_v3...</div><div>[status] connection established</div><div>[access] recipient verified: POLINA</div></div>
+  <h1>♡ ДЛЯ ПОЛИНЫ ♡</h1>
+  <p class="subtitle">Кажется, для тебя здесь кое-что приготовили.<br>Нажми, чтобы открыть маленькое послание.</p>
+  <button class="primary" id="openHeart" type="button">ОТКРЫТЬ ПОСЛАНИЕ ♥</button>
+  <div class="hint">PRESS TO DECRYPT THE MESSAGE</div>
+</main>
+
+<main id="heartScreen" class="screen hidden">
+  <div class="topline">[system] message decrypted ✓</div>
+  <h1>♡ ДЛЯ ПОЛИНЫ ♡</h1>
+  <div class="heart-wrap">
+    <svg class="heart-svg" viewBox="0 0 500 450" role="img" aria-label="Сердце, наполненное словами любви">
+      <defs>
+        <path id="heartShape" d="M250 420 C205 378 35 244 35 132 C35 61 88 22 151 22 C196 22 230 48 250 83 C270 48 304 22 349 22 C412 22 465 61 465 132 C465 244 295 378 250 420Z"/>
+        <clipPath id="heartClip"><use href="#heartShape"/></clipPath>
+        <linearGradient id="heartGlow" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ff7899"/><stop offset="1" stop-color="#a91f4b"/></linearGradient>
+      </defs>
+      <use href="#heartShape" class="heart-fill"/>
+      <g clip-path="url(#heartClip)">
+        <g class="textline"><text class="heart-text" x="-60" y="115">Я тебя люблю · Je t’aime · 사랑해 · Ti amo · I love you · Seni seviyorum</text></g>
+        <g class="textline"><text class="heart-text" x="-30" y="150">Ich liebe dich · Я тебя люблю · Te quiero · Kocham cię · 愛してる</text></g>
+        <g class="textline"><text class="heart-text" x="-75" y="185">Ti amo · I love you · Je t’aime · Я тебя люблю · 사랑해</text></g>
+        <g class="textline"><text class="heart-text" x="-20" y="220">Seni seviyorum · Ich liebe dich · Te quiero · Я тебя люблю</text></g>
+        <g class="textline"><text class="heart-text" x="-65" y="255">愛してる · Ti amo · Я тебя люблю · I love you · Kocham cię</text></g>
+        <g class="textline"><text class="heart-text" x="-20" y="290">Je t’aime · 사랑해 · Seni seviyorum · Я тебя люблю</text></g>
+        <g class="textline"><text class="heart-text" x="-65" y="325">I love you · Te quiero · Ich liebe dich · Ti amo</text></g>
+        <g class="textline"><text class="heart-text" x="-10" y="360">Я тебя люблю · 사랑해 · Je t’aime · I love you</text></g>
+      </g>
+      <use href="#heartShape" class="heart-outline"/>
+    </svg>
+  </div>
+  <div class="footer">ACCESS GRANTED · ONLY FOR POLINA</div>
+  <div class="actions">
+    <button class="secondary" id="showConfession" type="button">Открыть секретное послание ✧</button>
+    <button class="secondary" id="back" type="button">← НАЗАД</button>
+  </div>
+  <p id="confession" class="confession hidden">Полина, ты делаешь обычные дни <strong>особенными</strong>. Пусть у тебя будет как можно больше поводов улыбаться. И пусть ты всегда знаешь, что есть человек, которому ты очень дорога. <strong>❤️</strong></p>
+</main>
+
+<script>
+const intro=document.getElementById('intro');
+const heartScreen=document.getElementById('heartScreen');
+const confession=document.getElementById('confession');
+const rain=document.getElementById('rain');
+let audioCtx=null, musicOn=false, melodyTimer=null, noteIndex=0;
+const notes=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,523.25,659.25,783.99,1046.5,880,783.99,659.25,587.33];
+
+function startMusic(){
+  const AudioContext=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContext)return;
+  if(!audioCtx)audioCtx=new AudioContext();
+  audioCtx.resume();
+  musicOn=true;
+  document.getElementById('musicToggle').textContent='♫ Музыка: вкл.';
+  if(melodyTimer)clearInterval(melodyTimer);
+  const playNote=()=>{
+    if(!musicOn||!audioCtx)return;
+    const osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
+    osc.type='sine'; osc.frequency.value=notes[noteIndex++%notes.length];
+    gain.gain.setValueAtTime(0.0001,audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.075,audioCtx.currentTime+.04);
+    gain.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+.55);
+    osc.connect(gain);gain.connect(audioCtx.destination);
+    osc.start();osc.stop(audioCtx.currentTime+.58);
+  };
+  playNote();melodyTimer=setInterval(playNote,390);
+}
+function stopMusic(){
+  musicOn=false;
+  if(melodyTimer)clearInterval(melodyTimer);
+  document.getElementById('musicToggle').textContent='♫ Музыка: выкл.';
+}
+document.getElementById('musicToggle').addEventListener('click',()=>musicOn?stopMusic():startMusic());
+document.getElementById('openHeart').addEventListener('click',()=>{
+  intro.classList.add('hidden');heartScreen.classList.remove('hidden');
+  startRain();
+  if(!musicOn)startMusic();
+});
+document.getElementById('back').addEventListener('click',()=>{
+  heartScreen.classList.add('hidden');intro.classList.remove('hidden');confession.classList.add('hidden');
+});
+document.getElementById('showConfession').addEventListener('click',()=>{
+  confession.classList.toggle('hidden');
+  document.getElementById('showConfession').textContent=confession.classList.contains('hidden')?'Открыть секретное послание ✧':'Скрыть послание';
+});
+function startRain(){
+  if(rain.dataset.started)return;rain.dataset.started='1';
+  setInterval(()=>{
+    if(heartScreen.classList.contains('hidden'))return;
+    const el=document.createElement('span');el.className='fall';el.textContent=Math.random()>.25?'♥':'♡';
+    el.style.left=Math.random()*100+'vw';el.style.fontSize=(12+Math.random()*18)+'px';
+    el.style.animationDuration=(5+Math.random()*5)+'s';el.style.setProperty('--sway',(Math.random()*120-60)+'px');
+    rain.appendChild(el);setTimeout(()=>el.remove(),10500);
+  },420);
+}
+</script>
+</body>
+</html>
